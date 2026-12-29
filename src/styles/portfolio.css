@@ -8,6 +8,8 @@
   --primary-strong: #3f523d;
   --accent: #a85f43;
   --border: #dcd8ce;
+  --focus-ring: #87452f;
+  --focus-gap: #f5f2eb;
   min-height: 100vh;
   background: var(--bg);
   color: var(--text);
@@ -24,6 +26,8 @@
   --primary-strong: #c3d0b8;
   --accent: #d18a69;
   --border: #454a41;
+  --focus-ring: #f0ad8b;
+  --focus-gap: #232722;
 }
 
 .skip-link {
@@ -590,19 +594,6 @@
   resize: vertical;
 }
 
-.contact-form input:focus-visible,
-.contact-form textarea:focus-visible,
-.theme-toggle:focus-visible,
-.main-nav a:focus-visible,
-.project-links a:focus-visible,
-.footer-links a:focus-visible,
-.button:focus-visible,
-.back-link:focus-visible,
-.screenshot-modal button:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-}
-
 .contact-form button:disabled {
   cursor: wait;
   opacity: 0.7;
@@ -631,11 +622,6 @@
   cursor: pointer;
   font: inherit;
   font-size: 1.25rem;
-}
-
-.contact-toast-close:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
 }
 
 .contact-toast-error {
@@ -830,6 +816,17 @@
   transform: translateX(50%);
   color: var(--modal-text);
   font-size: 0.9rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus-ring, #a85f43);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 2px var(--focus-gap, #f5f2eb);
+}
+
+.screenshot-modal :focus-visible {
+  outline-color: #f0ad8b;
+  box-shadow: 0 0 0 2px rgba(24, 26, 23, 0.92);
 }
 
 @media (max-width: 900px) {
