@@ -30,40 +30,22 @@ export function Hero() {
         </ul>
       </div>
 
-      <motion.div
-        className="hero-panel"
+      <motion.aside
+        className="hero-note"
         initial={{ opacity: 0, scale: 0.96, x: 24 }}
         animate={{ opacity: 1, scale: 1, x: 0 }}
         transition={{ duration: 0.8, delay: 0.15, ease: 'easeOut' }}
       >
-        <div className="panel-badge">
-          <span className="pulse-dot" aria-hidden="true" />
-          {hero.panel.badge}
-        </div>
-
-        <div className="mini-card highlighted">
-          <span className="label">Current focus</span>
-          <strong>{hero.panel.focus}</strong>
-        </div>
-
-        <div className="mini-card">
-          <span className="label">Stack</span>
-          <div className="stack-pills">
-            {hero.panel.stack.map((item) => (
-              <span key={item}>{item}</span>
-            ))}
-          </div>
-        </div>
-
-        <div className="code-window" aria-label="Developer summary">
-          <div className="window-dots">
-            <span />
-            <span />
-            <span />
-          </div>
-          <pre>{hero.panel.code}</pre>
-        </div>
-      </motion.div>
+        <span className="hero-note-label">A working principle</span>
+        <p className="hero-note-quote">
+          Good systems should be dependable, understandable, and usable by everyone.
+        </p>
+        <ul className="hero-principles">
+          <li>Reliability shaped by engineering</li>
+          <li>Accessibility built into the work</li>
+          <li>Interfaces grounded in real needs</li>
+        </ul>
+      </motion.aside>
     </motion.section>
   )
 }

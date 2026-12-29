@@ -19,7 +19,6 @@ export function BuildCard({ build, index }: BuildCardProps) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.55, delay: index * 0.08, ease: 'easeOut' }}
-      whileHover={{ y: -8 }}
     >
       <div className="build-screenshot">
         {build.screenshot && build.screenshot.length > 0 && !imageFailed ? (
@@ -30,7 +29,7 @@ export function BuildCard({ build, index }: BuildCardProps) {
           />
         ) : (
           <div className="build-screenshot-fallback" aria-label={`${build.name} preview unavailable`}>
-            <span aria-hidden="true">&lt;/&gt;</span>
+            <span aria-hidden="true">—</span>
             <small>Preview unavailable</small>
           </div>
         )}

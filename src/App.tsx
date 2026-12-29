@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react'
+import { MotionConfig } from 'framer-motion'
 
 import './styles/base.css'
 import './styles/portfolio.css'
@@ -14,7 +15,7 @@ import { projects, timeline, navItems } from './data/portfolioData'
 import { isBuildsRoute } from './routes'
 
 function App() {
-  const [darkMode, setDarkMode] = useState(true)
+  const [darkMode, setDarkMode] = useState(false)
   const [submitted, setSubmitted] = useState(false)
   const [routeHash, setRouteHash] = useState(window.location.hash)
   const isBuildsPage = isBuildsRoute(window.location.pathname, routeHash)
@@ -32,29 +33,32 @@ function App() {
   }
 
   return (
-    <div className={`app-shell ${darkMode ? 'theme-dark' : 'theme-light'}`}>
-      <Header
-        darkMode={darkMode}
-        navItems={navItems}
-        onToggle={() => setDarkMode((current) => !current)}
-      />
+    <MotionConfig reducedMotion="user">
+      <div id="top" className={`app-shell ${darkMode ? 'theme-dark' : 'theme-light'}`}>
+        <a className="skip-link" href="#main-content">Skip to content</a>
+        <Header
+          darkMode={darkMode}
+          navItems={navItems}
+          onToggle={() => setDarkMode((current) => !current)}
+        />
 
-      <main className="page-shell">
-        {isBuildsPage ? (
-          <BuildsPage />
-        ) : (
-          <>
-            <Hero />
-            <Projects projects={projects} />
-            <Skills />
-            <About timeline={timeline} />
-            <Contact submitted={submitted} onSubmit={handleSubmit} />
-          </>
-        )}
-      </main>
+        <main id="main-content" className="page-shell">
+          {isBuildsPage ? (
+            <BuildsPage />
+          ) : (
+            <>
+              <Hero />
+              <Projects projects={projects} />
+              <Skills />
+              <About timeline={timeline} />
+              <Contact submitted={submitted} onSubmit={handleSubmit} />
+            </>
+          )}
+        </main>
 
-      <Footer />
-    </div>
+        <Footer />
+      </div>
+    </MotionConfig>
   )
 }
 

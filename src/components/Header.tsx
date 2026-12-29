@@ -12,10 +12,10 @@ export function Header({ darkMode, onToggle, navItems }: HeaderProps) {
 
   return (
     <header className="topbar">
-      <div className="brand-wrap">
-        <div className="brand-mark">JP</div>
+      <a className="brand-wrap" href={isBuildsPage ? withHashRoute('') : '#top'}>
+        <span className="brand-mark" aria-hidden="true">JP</span>
         <span>{header.brand}</span>
-      </div>
+      </a>
 
       <nav className="main-nav" aria-label="Main navigation">
         {navItems.map((item) => (
@@ -35,7 +35,8 @@ export function Header({ darkMode, onToggle, navItems }: HeaderProps) {
       <button
         type="button"
         className="theme-toggle"
-        aria-label="Toggle color mode"
+        aria-pressed={darkMode}
+        aria-label={`Switch to ${darkMode ? 'light' : 'dark'} color theme`}
         onClick={onToggle}
       >
         {darkMode ? header.toggle.dark : header.toggle.light}

@@ -64,7 +64,7 @@ export const projects: Project[] = [
     title: 'Alumni Connect',
     category: 'Community platform',
     summary:
-      'A full-stack platform built as a thesis project for a client student — connecting alumni, managing events, enabling donations, and running tracer studies.',
+      'A full-stack thesis platform built for a student client — connecting alumni, managing events, enabling donations, and running tracer studies.',
     challenge: [
       'Needed secure authentication with password recovery',
       'Needed distinct admin and alumni interfaces with role-based permissions',
@@ -263,7 +263,7 @@ export const hero = {
   eyebrow: 'Marine engineering → software engineering',
   title: 'From engines to code — building systems that run reliably.',
   description:
-    'I’m a developer who thrives on turning complex systems into intuitive, dependable digital experiences. My background in marine engineering taught me how to solve problems under pressure, and that mindset now shapes the way I build software.',
+    'I began my career working with marine systems, where reliability and careful troubleshooting matter. Today, I bring that same discipline to web development—building accessible interfaces, dependable services, and tools that solve practical problems.',
   actions: {
     primary: 'Explore projects',
   },
@@ -271,16 +271,6 @@ export const hero = {
     { value: '7+', label: 'years of professional dev experience.' },
     { value: '8+', label: 'builds — from capstone projects to self-deployed platforms' },
   ],
-  panel: {
-    badge: 'Available for work',
-    focus: 'Full-stack development',
-    stack: ['React', 'Node', 'MongoDB', 'Laravel', 'JavaScript'],
-    code: `const profile = {
-      mindset: 'build reliable systems',
-      craft: ['UX', 'API', 'Performance'],
-      goal: 'turn complex problems into clear experiences'
-    }`,
-  },
 };
 
 export const skillsData = {
